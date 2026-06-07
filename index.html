@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SplitSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══ GROUPS SCREEN ══ -->
+<div id="screen-groups">
+  <div class="groups-header">
+    <div class="groups-header-left">
+      <div class="user-avatar">S</div>
+      <h1>SplitSmart</h1>
+    </div>
+  </div>
+
+  <div class="create-group-bar">
+    <input type="text" id="group-name-input" placeholder="New group (e.g. Goa Trip)" maxlength="40"/>
+    <button onclick="createGroup()">+ Create</button>
+  </div>
+
+  <div class="section-label">Groups</div>
+  <div class="group-cards-scroll" id="group-cards-container"></div>
+
+  <div class="recent-label">
+    <span>Recent</span>
+  </div>
+  <div class="recent-expenses-list" id="all-recent-list"></div>
+</div>
+
+<!-- ══ DETAIL SCREEN ══ -->
+<div id="screen-detail" class="hidden">
+  <div class="detail-header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div>
+      <div class="detail-header-title" id="active-group-name">Group</div>
+      <div class="detail-header-meta" id="active-group-meta"></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button onclick="showTab('members',this)" class="tab-btn active">
+      <span class="tab-icon">👥</span><span class="tab-label">Members</span>
+    </button>
+    <button onclick="showTab('expenses',this)" class="tab-btn">
+      <span class="tab-icon">💸</span><span class="tab-label">Expenses</span>
+    </button>
+    <button onclick="showTab('balances',this)" class="tab-btn">
+      <span class="tab-icon">📊</span><span class="tab-label">Balances</span>
+    </button>
+    <button onclick="showTab('settle',this)" class="tab-btn">
+      <span class="tab-icon">✅</span><span class="tab-label">Settle</span>
+    </button>
+  </nav>
+
+  <!-- Members -->
+  <div id="tab-members" class="tab-pane">
+    <h2>Members</h2>
+    <div class="member-add-row">
+      <input type="text" id="member-input" placeholder="Add a person…" maxlength="30"/>
+      <button onclick="addMember()">Add</button>
+    </div>
+    <ul id="member-list"></ul>
+  </div>
+
+  <!-- Expenses -->
+  <div id="tab-expenses" class="tab-pane hidden">
+    <h2>Add Expense</h2>
+    <div class="expense-form-card">
+
+      <div class="form-field">
+        <label class="form-label">Category</label>
+        <div class="category-row" id="category-row">
+          <button class="cat-pill active" data-cat="🍔" onclick="selectCat(this)"><span class="cat-icon">🍔</span>Food</button>
+          <button class="cat-pill" data-cat="🚕" onclick="selectCat(this)"><span class="cat-icon">🚕</span>Transport</button>
+          <button class="cat-pill" data-cat="🏨" onclick="selectCat(this)"><span class="cat-icon">🏨</span>Stay</button>
+          <button class="cat-pill" data-cat="🛍️" onclick="selectCat(this)"><span class="cat-icon">🛍️</span>Shopping</button>
+          <button class="cat-pill" data-cat="🎭" onclick="selectCat(this)"><span class="cat-icon">🎭</span>Fun</button>
+          <button class="cat-pill" data-cat="💊" onclick="selectCat(this)"><span class="cat-icon">💊</span>Health</button>
+          <button class="cat-pill" data-cat="📦" onclick="selectCat(this)"><span class="cat-icon">📦</span>Other</button>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Description</label>
+        <input class="form-input" type="text" id="exp-description" placeholder="e.g. Hotel Resort, Dinner…"/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Amount (₹)</label>
+        <input class="form-input" type="number" id="exp-amount" placeholder="0" min="1"/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Date & Time</label>
+        <input class="form-input" type="datetime-local" id="exp-datetime"/>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Paid by</label>
+        <select class="form-select" id="exp-paidby"></select>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Split among</label>
+        <div class="split-grid" id="exp-split-checkboxes"></div>
+      </div>
+
+      <button class="add-expense-btn" onclick="addExpense()">💸 Add Expense</button>
+    </div>
+
+    <h2 style="margin-top:8px">History</h2>
+    <ul id="expense-list"></ul>
+  </div>
+
+  <!-- Balances -->
+  <div id="tab-balances" class="tab-pane hidden">
+    <h2>Balances</h2>
+    <div id="balances-container"></div>
+    <div id="iou-container"></div>
+  </div>
+
+  <!-- Settle -->
+  <div id="tab-settle" class="tab-pane hidden">
+    <h2>Settle Up</h2>
+    <div id="settle-container"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
